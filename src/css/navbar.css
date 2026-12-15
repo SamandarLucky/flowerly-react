@@ -4,6 +4,8 @@
   display: flex;
   background: url("/public/img/banner.jpg");
   background-size: cover;
+  background-position: center;
+  
 }
 
 .home-navbar .navbar-container {
@@ -166,6 +168,7 @@
   display: flex;
   background: url("/public/img/banner.jpg");
   background-size: cover;
+  background-position: center;
 }
 
 .other-navbar .navbar-container {

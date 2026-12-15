@@ -1,7 +1,5 @@
 import React, { useEffect } from "react";
-import Statistics from "./Statistics";
 import PopularDishes from "./PopularDishes";
-import NewDishes from "./NewDishes";
 import Advertisement from "./Advertisement";
 import ActiveUsers from "./ActiveUsers";
 import Events from "./Events";
@@ -19,12 +17,11 @@ import { Member } from "../../../lib/types/member";
 /* REDUX SLICE & SELECTOR */
 const actionDispatch = (dispatch: Dispatch) => ({
   setPopularDishes: (data: Product[]) => dispatch(setPopularDishes(data)),
-  setNewDishes: (data: Product[]) => dispatch(setNewDishes(data)),
   setTopUsers: (data: Member[]) => dispatch(setTopUsers(data))
 });
 
 export default function HomePage() {
-  const {setPopularDishes, setNewDishes , setTopUsers} = actionDispatch(useDispatch());
+  const {setPopularDishes, setTopUsers} = actionDispatch(useDispatch());
   // Selector: Redux Store => Data
   
   console.log(process.env.REACT_APP_API_URL);
@@ -35,7 +32,7 @@ export default function HomePage() {
       page: 1,
       limit: 4,
       order: "productViews",
-      productCollection: ProductCollection.DISH,
+      productCollection: ProductCollection.FLOWERS,
     }).then(data => {
       setPopularDishes(data);
     }).catch((err) => console.log(err));
