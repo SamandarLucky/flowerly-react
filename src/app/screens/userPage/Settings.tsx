@@ -10,23 +10,23 @@ import { Messages, serverApi } from "../../../lib/config";
 import MemberService from "../../services/MemberService";
 
 export function Settings() {
-  const {authMember, setAuthMember} = useGlobal();
+  const { authMember, setAuthMember } = useGlobal();
+
   const [memberImage, setMemberImage] = useState<string>(
-    authMember?.memberImage 
-    ? `${serverApi}/${authMember?.memberImage}` 
-    : "/icons/default-user.svg");
-  const [memberUpdateInput, setMemberUpdateInput] = useState<MemberUpdateInput>({
-    memberNick: authMember?.memberNick,
-    memberPhone: authMember?.memberPhone,
-    memberAddress: authMember?.memberAddress,
-    memberDesc: authMember?.memberDesc,
-    memberImage: authMember?.memberImage
-  });
-  /* HANDLERS */
-  const memberNickHandler = (e: T) => {
-    memberUpdateInput.memberNick = e.target.value;
-    setMemberUpdateInput({...memberUpdateInput});
-  }
+    authMember?.memberImage
+      ? `${serverApi}/${authMember.memberImage}`
+      : "/icons/default-user.svg"
+  );
+
+  const [memberUpdateInput, setMemberUpdateInput] =
+    useState<MemberUpdateInput>({
+      _id: authMember?._id.toString() ?? "", 
+      memberNick: authMember?.memberNick ?? "",
+      memberPhone: authMember?.memberPhone ?? "",
+      memberAddress: authMember?.memberAddress ?? "",
+      memberDesc: authMember?.memberDesc ?? "",
+      memberImage: authMember?.memberImage ?? "",
+    });
 
   const memberPhoneHandler = (e: T) => {
     memberUpdateInput.memberPhone = e.target.value;
@@ -106,7 +106,7 @@ export function Settings() {
             placeholder={authMember?.memberNick}
             value={memberUpdateInput.memberNick}
             name="memberNick"
-            onChange={memberNickHandler}
+            onChange={memberDescHandler}
           />
         </div>
       </Box>

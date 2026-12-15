@@ -2,7 +2,8 @@ import { Session } from "express-session";
 import { MemberStatus, MemberType } from "../enums/member.enum";
 import { Request } from "express";
 import {ObjectId} from "mongoose";
-
+import "multer";
+type MulterFile = Express.Multer.File;
 export interface Member {
     _id: ObjectId;
     memberType: MemberType;
@@ -48,14 +49,14 @@ export interface MemberUpdateInput {
 }
 export interface ExtendedRequest extends Request {
     member: Member;
-    file: Express.Multer.File;
-    files: Express.Multer.File[];
+    file: MulterFile;
+    files: MulterFile[];
 }
 
 
 export interface AdminRequest extends Request {
     member: Member;
     session: Session & {member: Member};
-    file: Express.Multer.File;
-    files: Express.Multer.File[];
+    file: MulterFile;
+    files: MulterFile[];
 }

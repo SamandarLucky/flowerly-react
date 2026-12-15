@@ -332,13 +332,14 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+  justify-content: center;
 }
 
 .products-page .products .brands-logo .family-brands .brand-list {
   width: 100%;
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
+  justify-content: center;
 }
 
 .products-page .products .brands-logo .category-title {

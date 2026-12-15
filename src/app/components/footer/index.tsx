@@ -7,7 +7,7 @@ const Footers = styled.div`
   width: 100%;
   height: 590px;
   display: flex;
-  background: #343434;
+  background: rgb(145 58 58);
   background-size: cover;
 `;
 
@@ -19,13 +19,11 @@ export default function Footer() {
       <Container>
         <Stack flexDirection={"row"} sx={{ mt: "94px" }}>
           <Stack flexDirection={"column"} style={{ width: "340px" }}>
-            <Box>
-              <img width={"100px"} src={"/icons/bumarak.svg"} />
-            </Box>
             <Box className={"foot-desc-txt"}>
-              Focusing on the gourmet Turkish breakfast as well as the youth
-              society, ZEN Bumarak Gurme aims to bring Turkish cuisine back. ZEN
-              Bumarak Gurme creates an illusion with its cuisine.
+            Focusing on the beauty of flowers and the art of meaningful gifting, Flowerly aims to bring fresh floral experiences into everyday life. 
+            With carefully selected flowers, elegant arrangements, and creative designs, 
+            Flowerly transforms ordinary moments into unforgettable memories. 
+            Every bouquet tells a story, expressing emotions through the timeless beauty of flowers.
             </Box>
             <Box className="sns-context">
               <img src={"/icons/facebook.svg"} />
@@ -56,19 +54,19 @@ export default function Footer() {
                   justifyContent={"space-between"}
                 >
                   <Box flexDirection={"row"} className={"find-us"}>
-                    <span>L.</span>
-                    <div>Downtown, Dubai</div>
+                    <span>Location</span>
+                    <div>Gangnam, Seoul</div>
                   </Box>
                   <Box className={"find-us"}>
-                    <span>P.</span>
-                    <div>+971 4 554 7777</div>
+                    <span>Phone</span>
+                    <div>+821044277744</div>
                   </Box>
                   <Box className={"find-us"}>
-                    <span>E.</span>
-                    <div>devexuz@gmail.com</div>
+                    <span>Email</span>
+                    <div>strudaliev932@gmail.com</div>
                   </Box>
                   <Box className={"find-us"}>
-                    <span>H.</span>
+                    <span>Hours</span>
                     <div>Visit 24 hours</div>
                   </Box>
                 </Box>
@@ -81,7 +79,7 @@ export default function Footer() {
           sx={{ mt: "80px" }}
         ></Stack>
         <Stack className={"copyright-txt"}>
-          © Copyright Devex Global, All rights reserved.
+          © Copyright Flowerly Global, All rights reserved.
         </Stack>
       </Container>
     </Footers>

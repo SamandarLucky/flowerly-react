@@ -106,7 +106,7 @@ export default function OrdersPage() {
                 />
                 <div className={"order-user-icon-box"}>
                   <img
-                    src={authMember?.memberType === MemberType.RESTAURANT 
+                    src={authMember?.memberType === MemberType.SHOP 
                       ? "/icons/restaurant.svg" 
                       : "/icons/user-badge.svg"}
                     className={"order-user-prof-img"}

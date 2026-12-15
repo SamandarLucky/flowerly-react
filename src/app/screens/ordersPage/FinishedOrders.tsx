@@ -21,14 +21,14 @@ export default function FinishedOrders() {
       <Stack>
         {finishedOrders?.map((order: Order) => {
           return (
-            <Box key={order._id} className={"order-main-box"}>
+            <Box key={order._id.toString()} className={"order-main-box"}>
               <Box className={"order-box-scroll"}>
                {order?.orderItems?.map((item: OrderItem) => {
                   const product: Product = order.productData.filter((ele: Product) => 
-                    item.productId === ele._id)[0];
+                    item.productId.toString() === ele._id.toString())[0];
                   const imagePath = `${serverApi}/${product.productImages[0]}`;
                   return (
-                    <Box key={item._id} className={"orders-name-price"}>
+                    <Box key={item._id.toString()} className={"orders-name-price"}>
                       <img
                         src={"/img/kebab-fresh.webp"}
                         className={"order-dish-img"}
