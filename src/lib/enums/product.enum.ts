@@ -14,8 +14,7 @@ export enum ProductStatus {
 
 export enum ProductCollection {
     BUQET="BUQET",
-    FLOWERS="FLOWERS",
-    BUQUET_PAPER="BUQUET_PAPER",
+    
     CHOCCO_BERRY="CHOCCO_BERRY",
     OTHER="OTHER"
 }

@@ -157,56 +157,40 @@ export default function Products(props: ProductProps) {
 
           <Stack className={"list-category-section"}>
             <Stack className={"product-category"}>
-                  <div className="category-main">
-    <Button
-        variant="contained"
-        color={productSearch.productCollection === ProductCollection.FLOWERS ? "primary" : "secondary"}
-        onClick={() => searchCollectionHandler(ProductCollection.FLOWERS)}
-    >
-        Fresh Flowers
-    </Button>
-
-    <Button
-        variant="contained"
-        color={productSearch.productCollection === ProductCollection.BUQET ? "primary" : "secondary"}
-        onClick={() => searchCollectionHandler(ProductCollection.BUQET)}
-    >
-        Bouquets
-    </Button>
-
-    <Button
-        variant="contained"
-        color={productSearch.productCollection === ProductCollection.BUQUET_PAPER ? "primary" : "secondary"}
-        onClick={() => searchCollectionHandler(ProductCollection.BUQUET_PAPER)}
-    >
-        Flower Wrapping
-    </Button>
-
-    <Button
-        variant="contained"
-        color={productSearch.productCollection === ProductCollection.CHOCCO_BERRY ? "primary" : "secondary"}
-        onClick={() => searchCollectionHandler(ProductCollection.CHOCCO_BERRY)}
-    >
-        Chocolate & Berry
-    </Button>
-
-    <Button
-        variant="contained"
-        color={productSearch.productCollection === ProductCollection.OTHER ? "primary" : "secondary"}
-        onClick={() => searchCollectionHandler(ProductCollection.OTHER)}
-    >
-        Accessories & Gifts
-    </Button>
-                  </div>
+              <div className={"category-main"}>
+                <Button variant={"contained"} 
+                  color={productSearch.productCollection === ProductCollection.OTHER 
+                  ? "primary" 
+                  : "secondary"} 
+                  onClick={() => searchCollectionHandler(ProductCollection.OTHER)}>
+                  Other
+                </Button>
+                <Button variant={"contained"} 
+                  color={productSearch.productCollection === ProductCollection.CHOCCO_BERRY 
+                  ? "primary" 
+                  : "secondary"} 
+                  onClick={() => searchCollectionHandler(ProductCollection.CHOCCO_BERRY)}>
+                  Chocco Berries
+                </Button>
+             
+                <Button variant={"contained"} 
+                  color={productSearch.productCollection === ProductCollection.BUQET 
+                  ? "primary" 
+                  : "secondary"} 
+                  onClick={() => searchCollectionHandler(ProductCollection.BUQET)}>
+                  Flowers
+                </Button>
+              </div>
             </Stack>
 
             <Stack className={"product-wrapper"}>
               {products.length !== 0 ? (
                 products.map((product: Product) => {
                   const imagePath = `${serverApi}/${product.productImages[0]}`;
-                  const sizeVolume = product.productCollection === ProductCollection.BUQET 
-                  ? product.productLeftCount  
-                  : product.productSize + " size ";
+                 
+                  const sizeVolume = product.productCollection === ProductCollection.BUQET || ProductCollection.CHOCCO_BERRY
+                  ? product.productSize + " size "
+                  : ""
                   return (
                     <Stack key={product._id.toString()} className={"product-card"} onClick={() => {
                       chooseDishHandler(product._id.toString())
@@ -284,10 +268,19 @@ export default function Products(props: ProductProps) {
 
       <div className={"brands-logo"}>
         <Container className={"family-brands"}>
-          <Box className={"category-title"}>CEO</Box>
+          <Box className={"category-title"}>Our Family Brands</Box>
           <Stack className={"brand-list"}>
             <Box className={"review-box"}>
-              <img src={"/img/Sam.jpg"} />
+              <img src={"/img/gurme.png"} />
+            </Box>
+            <Box className={"review-box"}>
+              <img src={"/img/seafood.png"} />
+            </Box>
+            <Box className={"review-box"}>
+              <img src={"/img/doner.png"} />
+            </Box>
+            <Box className={"review-box"}>
+              <img src={"/img/sweets.png"} />
             </Box>
           </Stack>
         </Container>

@@ -23,16 +23,16 @@ class MemberService {
         }
     }
 
-    public async getRestaurant(): Promise<Member> {
+    public async getShop(): Promise<Member> {
   try {
-            const url = this.path + "/member/restaurant";
+            const url = this.path + "/member/shop";
             const result = await axios.get(url);
-            console.log("getRestaurant:", result);
+            console.log("getShop:", result);
 
             const restaurant: Member = result.data;
             return restaurant;
         }catch(err) {
-            console.log("Error, getRestaurant:", err);
+            console.log("Error, getShop:", err);
             throw err;
         }
     }
@@ -42,8 +42,9 @@ class MemberService {
             const url = this.path + "/member/signup";
             const result = await axios.post(url, input, {withCredentials: true});
             const member: Member = result.data.member;
-            return member;
             localStorage.setItem("memberData", JSON.stringify(member));
+            return member;
+            
         } catch(err) {
             console.log("Error, signup:", err);
             throw err;
@@ -53,11 +54,12 @@ class MemberService {
 
      public async login(input: LoginInput): Promise<Member> {
         try{
-            const url = this.path + "/member/signup";
+            const url = this.path + "/member/login";
             const result = await axios.post(url, input, {withCredentials: true});
             const member: Member = result.data.member;
-            return member;
             localStorage.setItem("memberData", JSON.stringify(member));
+            return member;
+           
         } catch(err) {
             console.log("Error, login:", err);
             throw err;

@@ -7,10 +7,10 @@ import Button from "@mui/material/Button";
 import Rating from "@mui/material/Rating";
 import { useParams } from "react-router-dom"; // @ts-ignore
 import { FreeMode, Navigation, Thumbs } from "swiper";
-import "swiper/css";
-import "swiper/css/free-mode";
-import "swiper/css/navigation";
-import "swiper/css/thumbs";
+// import "../../../swiper.css";
+// import "swiper/css/free-mode";
+// import "swiper/css/navigation";
+// import "swiper/css/thumbs"; 
 import { setChosenProduct, setRestaurant } from "./slice";
 import { Product } from "../../../lib/types/product";
 import { createSelector } from "@reduxjs/toolkit";
@@ -55,7 +55,7 @@ export default function ChosenProduct(props: ChosenProductProps) {
     .catch((err) => console.log(err));
 
     const member = new MemberService();
-    member.getRestaurant()
+    member.getShop()
     .then(data => setRestaurant(data))
     .catch((err) => console.log(err));
   }, [])
@@ -108,7 +108,7 @@ export default function ChosenProduct(props: ChosenProductProps) {
               <Button variant="contained"
                onClick={(e) => {
                           onAdd({
-                            _id: chosenProduct._id,
+                            _id: chosenProduct._id.toString(),
                             quantity: 1,
                             name: chosenProduct.productName,
                             price: chosenProduct.productPrice,
