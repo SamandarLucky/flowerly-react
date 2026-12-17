@@ -268,19 +268,10 @@ export default function Products(props: ProductProps) {
 
       <div className={"brands-logo"}>
         <Container className={"family-brands"}>
-          <Box className={"category-title"}>Our Family Brands</Box>
+          <Box className={"category-title"}>CEO</Box>
           <Stack className={"brand-list"}>
             <Box className={"review-box"}>
-              <img src={"/img/gurme.png"} />
-            </Box>
-            <Box className={"review-box"}>
-              <img src={"/img/seafood.png"} />
-            </Box>
-            <Box className={"review-box"}>
-              <img src={"/img/doner.png"} />
-            </Box>
-            <Box className={"review-box"}>
-              <img src={"/img/sweets.png"} />
+              <img src={"/img/Sam.jpg"} />
             </Box>
           </Stack>
         </Container>
