@@ -52,19 +52,33 @@ class MemberService {
     }
 
 
-     public async login(input: LoginInput): Promise<Member> {
-        try{
-            const url = this.path + "/member/login";
-            const result = await axios.post(url, input, {withCredentials: true});
-            const member: Member = result.data.member;
-            localStorage.setItem("memberData", JSON.stringify(member));
-            return member;
-           
-        } catch(err) {
-            console.log("Error, login:", err);
-            throw err;
+public async login(input: LoginInput): Promise<Member> {
+    try {
+        const url = `${this.path}/member/login`;
+
+        const result = await axios.post(
+            url,
+            input,
+            { withCredentials: true }
+        );
+
+        console.log("LOGIN RESPONSE:", result.data);
+
+        const member: Member = result.data.member;
+
+        if (!member) {
+            throw new Error("Member data is missing from response");
         }
+
+        localStorage.setItem("memberData", JSON.stringify(member));
+
+        return member;
+
+    } catch (err) {
+        console.error("Error, login:", err);
+        throw err;
     }
+}
 
      public async logout(): Promise<boolean> {
         try{

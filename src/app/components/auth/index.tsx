@@ -71,13 +71,12 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
     if(e.key === "Enter" && signupOpen) {
       handleSignupRequest().then();
     } else if(e.key === "Enter" && loginOpen) {
-      // login request 
+      handleLoginRequest();
     }
   }
 
   const handleSignupRequest = async () => {
     try{
-      console.log("inptus:", memberNick, memberPhone, memberPassword);
       const isFulfill = memberNick !== "" && memberPhone !== "" && memberPassword !== "";
       if(!isFulfill) throw new Error(Messages.error3)
 
@@ -109,7 +108,7 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
       };
       const member = new MemberService();
       const result = await member.login(loginInput);
-
+      
       handleLoginClose();
     } catch(err) {
       console.log(err)
@@ -208,12 +207,17 @@ export default function AuthenticationModal(props: AuthenticationModalProps) {
                 label="username"
                 variant="outlined"
                 sx={{ my: "10px" }}
+                value={memberNick}
+                onChange={handleUsername}
               />
               <TextField
                 id={"outlined-basic"}
                 label={"password"}
                 variant={"outlined"}
                 type={"password"}
+                value={memberPassword}
+                onChange={handlePassword}
+                onKeyDown={handlePasswordKeyDown}
               />
               <Fab
                 sx={{ marginTop: "27px", width: "120px" }}
