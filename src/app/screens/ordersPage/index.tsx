@@ -6,7 +6,7 @@ import TabContext from "@mui/lab/TabContext";
 import LocationOnIcon from "@mui/icons-material/LocationOn";
 import PausedOrders from "./PausedOrders";
 import ProcessOrders from "./ProcessOrders";
-import FinishedOrders from "./FinishedOrders";
+import FinishedOrders from "./FinishedOrders"; //@ts-ignore
 import "../../../css/order.css";
 import { Order, OrderInquiry } from "../../../lib/types/order";
 import { setFinishedOrders, setPausedOrders, setProcessOrders } from "./slice";
@@ -46,13 +46,13 @@ export default function OrdersPage() {
     .catch((err) => console.log(err))
 
     order
-    .getMyOrders({...orderInquiry, orderStatus: OrderStatus.PAUSE})
+    .getMyOrders({...orderInquiry, orderStatus: OrderStatus.PROCESS})
     .then((data) => setProcessOrders(data))
     .catch((err) => console.log(err))
   
 
     order
-    .getMyOrders({...orderInquiry, orderStatus: OrderStatus.PAUSE})
+    .getMyOrders({...orderInquiry, orderStatus: OrderStatus.FINISH})
     .then((data) => setFinishedOrders(data))
     .catch((err) => console.log(err));
 

@@ -29,7 +29,7 @@ export interface Order {
 export interface OrderItemInput {
     itemQuantity: number;
     itemPrice: number;
-    productId: ObjectId;
+    productId: string;
     orderId?: ObjectId;
 }
 
