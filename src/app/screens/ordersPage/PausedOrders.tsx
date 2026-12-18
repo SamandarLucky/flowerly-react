@@ -79,14 +79,14 @@ export default function PausedOrders(props: PausedOrdersProps) {
       <Stack>
         {pausedOrders?.map((order: Order) => {
           return (
-            <Box key={order._id} className={"order-main-box"}>
+            <Box key={order._id.toString()} className={"order-main-box"}>
               <Box className={"order-box-scroll"}>
                 {order?.orderItems?.map((item: OrderItem) => {
                   const product: Product = order.productData.filter((ele: Product) => 
                     item.productId === ele._id)[0];
                   const imagePath = `${serverApi}/${product.productImages[0]}`;
                   return (
-                    <Box key={item._id} className={"orders-name-price"}>
+                    <Box key={item._id.toString()} className={"orders-name-price"}>
                       <img
                         src={imagePath}
                         className={"order-dish-img"}
@@ -119,7 +119,7 @@ export default function PausedOrders(props: PausedOrdersProps) {
                   <p>${order.orderTotal}</p>
                 </Box>
                 <Button
-                  value={order._id}
+                  value={order._id.toString()}
                   variant="contained"
                   color="secondary"
                   className={"cancel-button"}
@@ -128,7 +128,7 @@ export default function PausedOrders(props: PausedOrdersProps) {
                   Cancel
                 </Button>
                 <Button 
-                value={order._id}
+                value={order._id.toString()}
                 variant="contained" 
                 className={"pay-button"}
                 onClick={processOrderHandler}>

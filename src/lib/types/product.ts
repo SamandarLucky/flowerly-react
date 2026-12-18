@@ -2,7 +2,7 @@ import { ProductCollection, ProductSize, ProductStatus } from "../enums/product.
 import { ObjectId, Types } from "mongoose";
 
 export interface Product {
-    _id: Types.ObjectId;
+    _id: ObjectId;
     productStatus: ProductStatus;
     productCollection: ProductCollection;
     productName: string;

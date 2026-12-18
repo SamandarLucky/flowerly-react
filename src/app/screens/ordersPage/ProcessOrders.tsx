@@ -38,7 +38,7 @@ export default function ProcessOrders(props: ProcessOrdersProps ) {
       const orderId = e.target.value;
       const input: OrderUpdateInput = {
         orderId: orderId,
-        orderStatus: OrderStatus.PROCESS
+        orderStatus: OrderStatus.FINISH
       };
       const confirmation = window.confirm("Have you recieved your order?");
       if(confirmation) {
@@ -59,14 +59,14 @@ export default function ProcessOrders(props: ProcessOrdersProps ) {
       <Stack>
         {processOrders?.map((order: Order) => {
           return (
-            <Box key={order._id} className={"order-main-box"}>
+            <Box key={order._id.toString()} className={"order-main-box"}>
               <Box className={"order-box-scroll"}>
                   {order?.orderItems?.map((item: OrderItem) => {
                   const product: Product = order.productData.filter((ele: Product) => 
                     item.productId === ele._id)[0];
                   const imagePath = `${serverApi}/${product.productImages[0]}`;
                   return (
-                    <Box key={item._id} className={"orders-name-price"}>
+                    <Box key={item._id.toString()} className={"orders-name-price"}>
                       <img
                         src={imagePath}
                         className={"order-dish-img"}
@@ -102,7 +102,7 @@ export default function ProcessOrders(props: ProcessOrdersProps ) {
                   {moment().format("YY-MM-DD HH:mm")}
                 </p>
                 <Button 
-                value={order._id}
+                value={order._id.toString()}
                 variant="contained" 
                 className={"verify-button"}
                 onClick={finishOrderHandler}>
