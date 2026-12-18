@@ -3,7 +3,7 @@ import FacebookIcon from "@mui/icons-material/Facebook";
 import InstagramIcon from "@mui/icons-material/Instagram";
 import TelegramIcon from "@mui/icons-material/Telegram";
 import YouTubeIcon from "@mui/icons-material/YouTube";
-import { Settings } from "./Settings";
+import { Settings } from "./Settings"; //@ts-ignore
 import "../../../css/userPage.css";
 import { useHistory } from "react-router-dom";
 import { useGlobal } from "../../hooks/useGlobal";
@@ -42,7 +42,7 @@ export default function UserPage() {
                     className={"order-user-avatar"}
                   />
                   <div className={"order-user-icon-box"}>
-                    <img src={authMember?.memberType === MemberType.RESTAURANT 
+                    <img src={authMember?.memberType === MemberType.SHOP 
                       ? "/icons/restaurant.svg" 
                       : "/icons/user-badge.svg"} />
                   </div>

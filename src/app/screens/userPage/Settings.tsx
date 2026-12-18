@@ -64,39 +64,55 @@ export function Settings() {
     }
   };
 
-  const handleImageViewer = (e: T) => {
-    const file = e.target.files[0];
-    console.log("Files", file);
-    const fileType = file.type,
-     validateImageTypes = ["image/jpg, image/jpeg", "image/png"];
+  const handleImageViewer = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
 
-    if(!validateImageTypes.includes(fileType)) {
+    if (!file) return;
 
-    } else {
-      if(file) {
-        memberUpdateInput.memberImage = file;
-        setMemberUpdateInput({...memberUpdateInput});
-        setMemberImage(URL.createObjectURL(file));
-      }
+    console.log("File:", file);
+
+    const validateImageTypes = [
+        "image/jpeg",
+        "image/jpg",
+        "image/png"
+    ];
+
+    if (!validateImageTypes.includes(file.type)) {
+        sweetErrorHandling(Messages.error5);
+        return;
     }
-      sweetErrorHandling(Messages.error5);
 
-  }
+    memberUpdateInput.memberImage = file;
+
+    setMemberUpdateInput({
+        ...memberUpdateInput
+    });
+
+    setMemberImage(URL.createObjectURL(file));
+};
   return (
     <Box className={"settings"}>
       <Box className={"member-media-frame"}>
         <img src={memberImage} className={"mb-image"} />
+
         <div className={"media-change-box"}>
-          <span>Upload image</span>
-          <p>JPG, JPEG, PNG formats only!</p>
-          <div className={"up-del-box"}>
-            <Button component="label" onChange={handleImageViewer}>
-              <CloudDownloadIcon />
-              <input type="file" hidden />
-            </Button>
-          </div>
+            <span>Upload image</span>
+            <p>JPG, JPEG, PNG formats only!</p>
+
+            <div className={"up-del-box"}>
+                <Button component="label">
+                    <CloudDownloadIcon />
+
+                    <input
+                        type="file"
+                        hidden
+                        accept="image/jpeg,image/png"
+                        onChange={handleImageViewer}
+                    />
+                </Button>
+            </div>
         </div>
-      </Box>
+    </Box>
       <Box className={"input-frame"}>
         <div className={"long-input"}>
           <label className={"spec-label"}>Username</label>
