@@ -236,6 +236,8 @@
   overflow: hidden;
   transform: perspective(0px);
   box-shadow: -3px 0px 20px 14px #34343480;
+  margin-top: 50px;
+
 }
 
 .homepage .ads-restaurant-frame .ads-video {
@@ -311,6 +313,7 @@
   height: 745px;
   background: #f8f8ff;
   display: flex;
+  margin-top: 50px;
 }
 
 .homepage .events-frame .category-title {
@@ -347,7 +350,7 @@
   justify-content: center;
   align-items: center;
   width: 250px;
-  margin: 40px 0 40px 0;
+  margin: 55px 0 40px 0;
   height: 25px;
 }
 

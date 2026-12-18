@@ -612,8 +612,7 @@
 }
 
 .products-page .chosen-product .chosen-product-slider .swiper-area {
-  --swiper-navigation-color: #fff;
-  --swiper-pagination-color: #fff;
+
   width: 100%;
   height: 1020px;
 }
@@ -625,6 +624,8 @@
   .slider-image {
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .products-page .chosen-product .chosen-product-info {

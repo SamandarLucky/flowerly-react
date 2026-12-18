@@ -101,7 +101,8 @@ public async login(input: LoginInput): Promise<Member> {
           formData.append("memberAddress", input.memberAddress|| "");
           formData.append("memberDesc", input.memberDesc || "");
           formData.append("memberImage", input.memberImage || "");
-          const result = await axios(`${serverApi}/memberupdate`, {
+          
+          const result = await axios(`${serverApi}/member/update`, {
             method: "POST",
             data: formData,
             withCredentials: true,
